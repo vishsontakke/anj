@@ -143,7 +143,7 @@ const letterCopy = `Yrrr... Anjuuu... It's been a month since I msg you for the 
 
 I don't know why I feel so attached to you. I've always tried to push away any kind of emotional attachment, but I don't know why, this time I was just like... let it be. 🫠
 
-But one thing I really want to say is that I genuinely love you, Anjuuuuu ❤️💖💜 as a friend ha 🫠... I enjoy talking to you a lot.`;
+But one thing I really want to say is that I genuinely love you, Anjuuuuu ❤️💖💜... I enjoy talking to you a lot.`;
 const letterText = $('#letterText');
 let letterStarted = false;
 const letterObserver = new IntersectionObserver((entries) => {

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff3f7">
+  <meta name="description" content="A little digital scrapbook celebrating a friendship that started with one message.">
+  <title>Our Little Friendship — A Bestie Scrapbook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="scripts.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="particle-field" id="particleField" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Our Little Friendship home"><span class="brand-mark">✳</span> our little friendship</a>
+    <a class="header-link" href="#story">Our friendship <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero section-shell" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A tiny website for a very big friendship</p>
+        <h1>For Anjuuu,<br>my favorite <em>bestie.</em></h1>
+        <p class="hero-subtitle">One little message started a friendship full of laughs, random chats, and good memories. <span class="pink">♥</span></p>
+        <div class="start-date"><span class="date-icon">✉</span><span>17 November <b class="date-dot">·</b> 19:23 <small>THE MOMENT IT ALL BEGAN</small></span></div>
+        <a class="scroll-cue" href="#timer">See our friendship <span>↓</span></a>
+      </div>
+
+      <div class="timer-card reveal" id="timer">
+        <div class="timer-topline"><span class="live-dot"></span> OUR FRIENDSHIP, IN REAL TIME <span class="tiny-sparkle">✦</span></div>
+        <div class="timer-heart" aria-hidden="true">♥</div>
+        <p class="timer-intro">I've been annoying you for...</p>
+        <div class="timer-grid" role="timer" aria-label="Time elapsed since our friendship began">
+          <div class="time-unit"><strong id="days">0</strong><span>days</span></div>
+          <div class="time-unit"><strong id="hours">00</strong><span>hours</span></div>
+          <div class="time-unit"><strong id="minutes">00</strong><span>minutes</span></div>
+          <div class="time-unit"><strong id="seconds">00</strong><span>seconds</span></div>
+        </div>
+        <div class="timer-footer"><span>and counting...</span><span class="timer-stars">✧ &nbsp; ∞ &nbsp; ✧</span></div>
+      </div>
+      <div class="hero-note" aria-hidden="true">some things just click <span>↗</span></div>
+    </section>
+
+    <section class="story-section section-shell" id="story">
+      <div class="section-heading reveal">
+        <p class="eyebrow">CHAPTER 01 · THE PLOT THICKENS</p>
+        <h2>From a simple hello<br>to <em>a lovely friendship.</em></h2>
+        <p>One message turned into a whole collection of bestie moments.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"><span id="timelineProgress"></span></div>
+        <article class="timeline-item reveal"><span class="timeline-dot">01</span><div class="timeline-card"><span class="timeline-emoji">💬</span><p class="timeline-kicker">THE OPENING SCENE</p><h3>The First Message</h3><p>Just a notification. Little did we know it was the start of a whole thing.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot">02</span><div class="timeline-card"><span class="timeline-emoji">😂</span><p class="timeline-kicker">NO ONE ASKED US TO STOP</p><h3>The First Conversation</h3><p>“One quick chat” somehow became a conversation with no closing credits.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot">03</span><div class="timeline-card"><span class="timeline-emoji">🤣</span><p class="timeline-kicker">A PRIVATE COMEDY SHOW</p><h3>The First Inside Joke</h3><p>Funny to us. Completely confusing to everyone else. Perfect.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot">04</span><div class="timeline-card"><span class="timeline-emoji">🌙</span><p class="timeline-kicker">TIME IS A SOCIAL CONSTRUCT</p><h3>The Random Conversations</h3><p>From serious life talks to absolute nonsense at the most random hours.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot">05</span><div class="timeline-card"><span class="timeline-emoji">😤</span><p class="timeline-kicker">A VERY SHORT SEASON</p><h3>The Silly Fights</h3><p>Big reactions, dramatic exits, and somehow we're talking again in five minutes.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot">06</span><div class="timeline-card"><span class="timeline-emoji">❤️</span><p class="timeline-kicker">THE GOOD STUFF</p><h3>The Unforgettable Memories</h3><p>All the little things that quietly became some of the best parts.</p></div></article>
+        <article class="timeline-item reveal"><span class="timeline-dot">07</span><div class="timeline-card"><span class="timeline-emoji">✨</span><p class="timeline-kicker">TO BE CONTINUED</p><h3>All the Moments Yet to Come</h3><p>The best chapters are still waiting for us. No spoilers, please.</p></div></article>
+      </div>
+    </section>
+
+    <!-- <section class="chaos-section section-shell">
+      <div class="section-heading reveal">
+        <p class="eyebrow">CHAPTER 02 · THE EVIDENCE</p>
+        <h2>Things we should probably<br>be <em>arrested for.</em></h2>
+        <p>A completely unbiased investigation into our friendship.</p>
+      </div>
+      <div class="chaos-grid">
+        <article class="chaos-card reveal"><span>🕵️‍♀️</span><p>Annoying each other</p><strong>Professionally.</strong><small>Years of experience. Zero salary.</small></article>
+        <article class="chaos-card reveal"><span>📱</span><p>Replying late but expecting</p><strong>Instant replies.</strong><small>Rules are for other people.</small></article>
+        <article class="chaos-card reveal"><span>⚖️</span><p>Fighting over</p><strong>Absolutely nothing.</strong><small>Supreme Court-level drama.</small></article>
+        <article class="chaos-card reveal"><span>🙄</span><p>Saying “I'm not talking to you”</p><strong>Texting in 5 minutes.</strong><small>Record-breaking recovery time.</small></article>
+        <article class="chaos-card reveal"><span>🍿</span><p>Sharing the most random</p><strong>Gossip.</strong><small>Journalism, but make it chaotic.</small></article>
+        <article class="chaos-card reveal"><span>🛋️</span><p>Being each other's</p><strong>Unpaid therapist.</strong><small>No appointments. No boundaries.</small></article>
+        <article class="chaos-card reveal"><span>🤐</span><p>Laughing at jokes</p><strong>Nobody understands.</strong><small>And refusing to explain them.</small></article>
+      </div>
+    </section> -->
+
+    <!-- <section class="quiz-section section-shell">
+      <div class="section-heading reveal">
+        <p class="eyebrow">CHAPTER 03 · VERY IMPORTANT RESEARCH</p>
+        <h2>Friendship compatibility<br><em>test.</em></h2>
+        <p>Five questions. No wrong answers. (Some answers will be judged.)</p>
+      </div>
+      <div class="quiz-card reveal">
+        <div class="quiz-progress"><span id="quizProgress"></span></div>
+        <div class="quiz-meta"><span id="questionCount">QUESTION 01 / 05</span><span>✦ FOR SCIENCE ✦</span></div>
+        <h3 id="questionText">Who is more dramatic?</h3>
+        <div class="quiz-options" id="quizOptions">
+          <button class="quiz-option" data-answer="Me">Me, obviously</button>
+          <button class="quiz-option" data-answer="You">You. Don't argue.</button>
+          <button class="quiz-option" data-answer="Both">Both. It's a talent.</button>
+        </div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose wisely. Your reputation is at stake.</p>
+        <button class="text-button" id="nextQuestion" hidden>Next question <span>→</span></button>
+        <div class="quiz-result" id="quizResult" hidden>
+          <span class="result-stamp">OFFICIAL RESULT</span>
+          <h3>100% certified chaos. 🏆</h3>
+          <p>Science confirms: this friendship is dramatic, ridiculous, and absolutely worth keeping.</p>
+          <button class="pill-button" id="restartQuiz">Retake the very serious test ↻</button>
+        </div>
+      </div>
+    </section> -->
+
+    <section class="letter-section section-shell">
+      <div class="letter-decoration" aria-hidden="true">“</div>
+      <div class="section-heading reveal">
+        <p class="eyebrow">CHAPTER 04 · A NOTE FROM ME</p>
+        <h2>Just one thing<br>I want you to <em>know.</em></h2>
+      </div>
+      <article class="letter-card reveal">
+        <div class="letter-top"><span> A LITTLE NOTE FOR YOU </span><span>♥</span></div>
+        <p class="letter-text" id="letterText" aria-label="A personal appreciation letter"></p>
+        <span class="letter-signoff">Your permanently annoying human <span>♡</span></span>
+      </article>
+    </section>
+
+    <section class="future-section section-shell">
+      <div class="future-orbit" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span></div>
+      <div class="section-heading reveal">
+        <p class="eyebrow">CHAPTER 05 · NEXT UP</p>
+        <h2>The best chapters<br>are still <em>unwritten.</em></h2>
+        <p>Our future plans, in no particular order:</p>
+      </div>
+      <div class="future-list reveal">
+        <p><span>01</span> More random conversations <i>☁</i></p>
+        <p><span>02</span> More stupid jokes <i>✳</i></p>
+        <p><span>03</span> More unforgettable memories <i>♡</i></p>
+        <p><span>04</span> More arguments that last five minutes <i>⚡</i></p>
+        <p><span>05</span> More reasons to smile <i>☀</i></p>
+      </div>
+      <button class="pill-button memory-button reveal" id="memoryButton">Let's make more memories <span>♥</span></button>
+      <p class="inline-surprise" id="memoryMessage" aria-live="polite"></p>
+    </section>
+
+    <!-- <section class="secret-section section-shell">
+      <div class="secret-card reveal">
+        <span class="secret-icon">✧</span>
+        <p class="eyebrow">P.S. THERE'S ONE MORE THING</p>
+        <h2>Curiosity got the<br><em>best of you?</em></h2>
+        <p>There's a tiny surprise hiding behind this suspicious button.</p>
+        <button class="secret-button" id="secretButton">Don't click this... 👀</button>
+      </div>
+    </section> -->
+  </main>
+
+  <footer class="site-footer">
+    <p>Made with a little code, lots of friendship, and questionable humour.</p>
+    <span>17 NOVEMBER · 19:23 <b>♥</b> ALWAYS IN PROGRESS</span>
+  </footer>
+
+  <div class="modal-backdrop" id="surpriseModal" role="dialog" aria-modal="true" aria-labelledby="surpriseTitle" hidden>
+    <div class="surprise-modal">
+      <button class="modal-close" id="closeModal" aria-label="Close surprise">×</button>
+      <div class="confetti-burst" aria-hidden="true">✦　♥　✧　♥　✦</div>
+      <p class="eyebrow">OFFICIAL FRIENDSHIP NOTICE</p>
+      <h2 id="surpriseTitle">Congratulations! 🎉</h2>
+      <p>You've officially been selected for a <strong>lifetime subscription</strong> of my friendship.</p>
+      <div class="benefits"><span>✦ Unlimited nonsense</span><span>✦ Random messages</span><span>✦ Free entertainment</span><span>✦ Occasional irritation</span><span>✦ Unlimited support</span></div>
+      <p class="cancellation">Cancellation policy: <strong>NOT AVAILABLE.</strong> 😂❤️</p>
+      <button class="pill-button" id="modalOkay">Fine, I accept 😂</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

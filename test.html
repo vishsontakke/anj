@@ -1,0 +1,202 @@
+from pathlib import Path
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fce7f3">
+<title>Our Little Forever 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff6fae;--deep:#9b4d91;--ink:#4c3150;--muted:#876f88;--glass:rgba(255,255,255,.68)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--ink);background:linear-gradient(145deg,#fff0f6 0%,#f4eaff 48%,#fff0e8 100%);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:260px;height:260px;border-radius:50%;filter:blur(65px);opacity:.42;z-index:-1;pointer-events:none}
+body:before{background:#ffadd2;top:-80px;left:-100px}body:after{background:#c9a7ff;right:-110px;bottom:5%}
+.wrap{width:min(100% - 28px,680px);margin:auto}
+header{padding:24px 0 12px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--pink)}
+.pill{font-size:12px;padding:8px 12px;border-radius:99px;background:#ffffff9c;border:1px solid #fff;box-shadow:0 5px 18px #a45c8b12}
+.hero{text-align:center;padding:45px 8px 28px}
+.eyebrow{display:inline-block;border:1px solid #fff;background:#ffffff9c;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;color:#a04e8c;letter-spacing:.5px}
+h1{font-family:Pacifico,cursive;font-weight:400;font-size:clamp(39px,11vw,66px);line-height:1.2;margin:22px 0 12px;color:#a44e8c;text-shadow:0 5px 20px #e9a9d455}
+.subtitle{max-width:430px;margin:0 auto;color:var(--muted);font-size:15px;line-height:1.7}
+.hero-heart{font-size:48px;display:block;margin:20px auto 4px;animation:beat 1.5s infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.card{background:var(--glass);border:1px solid #ffffffd9;border-radius:25px;padding:23px;box-shadow:0 15px 45px #88528b12;backdrop-filter:blur(16px);margin:15px 0}
+.counter{text-align:center;padding:26px 17px 22px}
+.kicker{text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800;color:#b16b9e}
+.counter h2{font-family:Pacifico,cursive;font-size:26px;font-weight:400;margin:9px 0 5px}
+.since{font-size:12px;color:var(--muted);margin-bottom:21px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.timebox{background:linear-gradient(150deg,#fff,#fff5fb);border:1px solid #f9dced;border-radius:16px;padding:15px 3px 12px;min-width:0}
+.timebox strong{display:block;font-size:clamp(22px,6vw,31px);font-weight:800;color:#a14e91;font-variant-numeric:tabular-nums}
+.timebox span{font-size:10px;color:#9b7b9b;text-transform:uppercase;letter-spacing:1px}
+.counter-note{font-size:12px;color:#987a98;margin:18px 0 0}
+.section-title{font-family:Pacifico,cursive;font-size:25px;font-weight:400;margin:0 0 8px;color:#a44e8c}
+.section-sub{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.memory-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.memory{background:#fff9;border:1px solid #fff;border-radius:18px;padding:16px 13px;min-height:125px}
+.memory .emoji{font-size:27px}.memory h3{font-size:13px;margin:10px 0 5px}.memory p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+.letter{background:linear-gradient(145deg,#fff8fc,#fff);border-radius:20px;padding:20px;border:1px dashed #eab5d4;font-size:14px;line-height:1.85;color:#765d79}
+.letter .sign{font-family:Pacifico,cursive;font-size:20px;color:#b15c9b;margin-top:12px}
+.fun{text-align:center}
+.fun-face{font-size:48px;margin:4px 0 10px}
+button{border:0;font:700 14px 'DM Sans';cursor:pointer;transition:transform .2s,box-shadow .2s}
+button:active{transform:scale(.96)}
+.btn{display:inline-block;padding:14px 19px;border-radius:99px;color:white;background:linear-gradient(100deg,#ff76ad,#b56be1);box-shadow:0 9px 22px #d46ebd45}
+.btn.secondary{background:#fff;color:#a14e91;border:1px solid #f3cce3;box-shadow:none}
+#funText{min-height:44px;margin:15px 0 0;color:#95688f;font-size:13px;line-height:1.6}
+.secret{background:linear-gradient(135deg,#a45b9a,#7e65c8);color:white;text-align:center}
+.secret .section-title{color:white}.secret .section-sub{color:#f8e9ff}
+.secret .btn{background:white;color:#96549b;box-shadow:none}
+#secretMessage{display:none;margin-top:18px;padding:17px;border-radius:16px;background:#ffffff20;line-height:1.7;font-size:14px}
+footer{text-align:center;padding:25px 10px 38px;color:#9c7c9c;font-size:11px;line-height:1.8}
+footer b{color:#b35c9c}
+.heart{position:fixed;bottom:-30px;pointer-events:none;z-index:5;animation:floatUp linear forwards;opacity:.75}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.spark{position:fixed;pointer-events:none;z-index:10;font-size:18px;animation:pop 900ms ease-out forwards}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(90deg);opacity:0}}
+@media(min-width:600px){.hero{padding-top:65px}.card{padding:27px}.memory{padding:20px}.timebox{padding:18px 5px 15px}}
+@media(max-width:360px){.wrap{width:calc(100% - 20px)}.card{padding:18px}.timer{gap:5px}.timebox{padding:13px 1px 10px}.timebox span{font-size:9px}.memory-grid{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="brand">little <span>forever</span> 💗</div><div class="pill">made with love ✨</div></header>
+
+  <main>
+    <section class="hero">
+      <span class="eyebrow">A LITTLE WEBSITE FOR MY FAVOURITE HUMAN</span>
+      <h1>Hey, Anjuuuu! 💕</h1>
+      <p class="subtitle">Some people come into life and make it a little brighter. You came in and made it a whole festival. 🥹</p>
+      <span class="hero-heart">💖</span>
+    </section>
+
+    <section class="card counter" aria-label="Live friendship counter">
+      <div class="kicker">our friendship journey</div>
+      <h2>Time spent being besties</h2>
+      <div class="since">Since 17 November 2025 · 7:23 PM</div>
+      <div class="timer">
+        <div class="timebox"><strong id="days">000</strong><span>Days</span></div>
+        <div class="timebox"><strong id="hours">00</strong><span>Hours</span></div>
+        <div class="timebox"><strong id="minutes">00</strong><span>Minutes</span></div>
+        <div class="timebox"><strong id="seconds">00</strong><span>Seconds</span></div>
+      </div>
+      <p class="counter-note">And counting… because this friendship has no expiry date. ♾️</p>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">The bestie package 📦</h2>
+      <p class="section-sub">A few things that came free with this friendship. Terms and conditions definitely apply. 😂</p>
+      <div class="memory-grid">
+        <article class="memory"><div class="emoji">😂</div><h3>Unlimited bakwaas</h3><p>Random talks, silly jokes and conversations that make absolutely no sense.</p></article>
+        <article class="memory"><div class="emoji">🫶</div><h3>Always got your back</h3><p>One call, one message — I'm here. Even when you're being dramatic.</p></article>
+        <article class="memory"><div class="emoji">🤫</div><h3>Secret keeper</h3><p>Your secrets are safe. My memory is excellent… mostly. 😌</p></article>
+        <article class="memory"><div class="emoji">🥹</div><h3>Lifetime support</h3><p>For the happy days, hard days and all the weird days in between.</p></article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">A tiny note for you 💌</h2>
+      <p class="section-sub">Not a long speech. Just something I genuinely want you to know.</p>
+      <div class="letter">
+        Hey bestie,<br><br>
+        I don't know how one conversation turned into such a special part of life, but I'm really glad it happened. Thank you for being your wonderfully weird, funny and amazing self.<br><br>
+        We may annoy each other, tease each other and sometimes act like certified pagal people — but that's our thing. I hope life gives you endless reasons to smile, and I hope I get to be around for many of them.<br><br>
+        No matter how busy life gets, this friendship will always have a special place. Stay happy, stay crazy, and never change. 💗
+        <div class="sign">Your forever dost 🫶</div>
+      </div>
+    </section>
+
+    <section class="card fun">
+      <div class="fun-face">🤡</div>
+      <h2 class="section-title">Bestie reality check</h2>
+      <p class="section-sub">Let's reveal some scientifically accurate friendship facts.</p>
+      <button class="btn" id="funBtn">Reveal a bestie fact 😂</button>
+      <p id="funText" aria-live="polite">Tap the button. Don't worry, your reputation is already safe here. 😭</p>
+    </section>
+
+    <section class="card secret">
+      <div style="font-size:38px">🎁</div>
+      <h2 class="section-title">A little secret surprise</h2>
+      <p class="section-sub">There's one more thing I wanted you to remember…</p>
+      <button class="btn" id="secretBtn">Open your surprise 💗</button>
+      <div id="secretMessage" aria-live="polite">You are not just a notification on my phone. You're one of the people who make life feel warmer. I'm lucky to have you as my best friend. Now smile, idiot. You are loved! 🥹💞</div>
+    </section>
+  </main>
+  <footer>Built with <b>♥</b>, a little madness, and lots of friendship.<br>Our story started on 17.11.2025 — and the counter keeps going. ♾️</footer>
+</div>
+<script>
+/* Friendship start: 17 November 2025 at 7:23 PM.
+   Uses the visitor's local time zone. Change the year below if needed. */
+const FRIENDSHIP_START = new Date(2025, 10, 17, 19, 23, 0);
+
+const pad = n => String(n).padStart(2, '0');
+function updateCounter(){
+  const now = new Date();
+  let diff = Math.max(0, now - FRIENDSHIP_START);
+  const days = Math.floor(diff / 86400000); diff %= 86400000;
+  const hours = Math.floor(diff / 3600000); diff %= 3600000;
+  const minutes = Math.floor(diff / 60000); diff %= 60000;
+  const seconds = Math.floor(diff / 1000);
+  document.getElementById('days').textContent = String(days).padStart(3,'0');
+  document.getElementById('hours').textContent = pad(hours);
+  document.getElementById('minutes').textContent = pad(minutes);
+  document.getElementById('seconds').textContent = pad(seconds);
+}
+updateCounter(); setInterval(updateCounter, 1000);
+
+const facts = [
+  "Bestie rule #1: If one says 'I'm hungry', both are suddenly hungry. 🍟",
+  "Your talent: turning a 2-minute story into a 47-minute documentary. 🎬",
+  "Friendship status: 10% sensible advice, 90% uncontrollable laughter. 🤣",
+  "You are proof that chaos can come in a very cute package. 😭",
+  "If overthinking was an Olympic sport, we'd bring home gold. 🥇",
+  "Official diagnosis: permanently stuck with each other's nonsense. 🫂",
+  "You deserve the world… but please reply to messages first. 😂"
+];
+let lastFact = -1;
+document.getElementById('funBtn').addEventListener('click', () => {
+  let next; do { next = Math.floor(Math.random()*facts.length); } while(next === lastFact);
+  lastFact = next;
+  document.getElementById('funText').textContent = facts[next];
+  burst();
+});
+document.getElementById('secretBtn').addEventListener('click', () => {
+  const box = document.getElementById('secretMessage');
+  box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  document.getElementById('secretBtn').textContent = box.style.display === 'block' ? 'Hide surprise 💗' : 'Open your surprise 💗';
+  burst();
+});
+
+function burst(){
+  const symbols = ['💗','✨','💕','🌸','💖'];
+  for(let i=0;i<14;i++){
+    const el=document.createElement('span'); el.className='spark';
+    el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left=(42+Math.random()*16)+'vw'; el.style.top=(45+Math.random()*15)+'vh';
+    el.style.setProperty('--x',(Math.random()*240-120)+'px');
+    el.style.setProperty('--y',(Math.random()*-220-30)+'px');
+    document.body.appendChild(el); setTimeout(()=>el.remove(),950);
+  }
+}
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduceMotion){
+  const hearts=['💗','💕','💖','✨','🌸'];
+  setInterval(()=>{
+    const el=document.createElement('span'); el.className='heart';
+    el.textContent=hearts[Math.floor(Math.random()*hearts.length)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.fontSize=(13+Math.random()*13)+'px';
+    const duration=7+Math.random()*6; el.style.animationDuration=duration+'s';
+    document.body.appendChild(el); setTimeout(()=>el.remove(),duration*1000);
+  },1100);
+}
+</script>
+</body>
+</html>

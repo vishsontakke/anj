@@ -176,6 +176,7 @@ const secretButton = $('#secretButton');
 const closeModal = $('#closeModal');
 const modalOkay = $('#modalOkay');
 let previousFocus = null;
+let portraitScriptLoading = false;
 function launchConfetti() {
   const fragments = ['♥', '✦', '✧', '●', '◆'];
   for (let i = 0; i < 48; i += 1) {
@@ -194,15 +195,34 @@ function openSurprise() {
   previousFocus = document.activeElement;
   modal.hidden = false;
   closeModal.focus();
+  if (window.startAsciiPortrait) {
+    window.startAsciiPortrait();
+  } else if (!portraitScriptLoading) {
+    portraitScriptLoading = true;
+    const portraitScript = document.createElement('script');
+    portraitScript.src = 'animated-ascii.js';
+    portraitScript.onload = () => {
+      portraitScriptLoading = false;
+      if (!modal.hidden) window.startAsciiPortrait?.();
+    };
+    portraitScript.onerror = () => {
+      portraitScriptLoading = false;
+      const toast = $('#toast');
+      toast.textContent = 'The portrait surprise could not load. Please check the portrait files and try again.';
+      toast.hidden = false;
+    };
+    document.body.appendChild(portraitScript);
+  }
   launchConfetti();
 }
 function hideSurprise() {
+  window.stopAsciiPortrait?.();
   modal.hidden = true;
   if (previousFocus) previousFocus.focus();
 }
 secretButton?.addEventListener('click', openSurprise);
 closeModal.addEventListener('click', hideSurprise);
-modalOkay.addEventListener('click', hideSurprise);
+modalOkay?.addEventListener('click', hideSurprise);
 modal.addEventListener('click', (event) => { if (event.target === modal) hideSurprise(); });
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !modal.hidden) hideSurprise();

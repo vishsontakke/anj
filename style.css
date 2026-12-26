@@ -74,6 +74,26 @@ h2 { font-size:clamp(2.5rem,5vw,4rem); line-height:1.12; margin-bottom:1rem; }
 .timeline-kicker { color:#b18da5; font-size:.55rem; letter-spacing:.15em; font-weight:700; margin:.8rem 0 .45rem; }
 .timeline-card h3 { font:500 1.35rem var(--serif); margin-bottom:.5rem; }
 .timeline-card p:last-child { color:#8d8293; font-size:.8rem; line-height:1.65; margin:0; }
+.meet-scene-section { padding:5rem 0 6rem; }
+.meet-scene-card { width:min(900px,100%); margin:auto; overflow:hidden; border:1px solid rgba(103,79,119,.16); border-radius:24px; background:#f8e5e3; box-shadow:0 24px 70px rgba(67,43,58,.12); }
+.meet-scene-art { display:block; width:100%; height:auto; }
+.meet-bubble-copy { fill:#392522; font:600 19px "Dancing Script",cursive; }
+.meet-bubble-small { fill:#684d45; font:500 10px "DM Sans",sans-serif; }
+.meet-headline { fill:#bd617d; font:700 33px "DM Sans",sans-serif; letter-spacing:3px; }
+.meet-plan-title { fill:#523a32; font:700 13px "DM Sans",sans-serif; letter-spacing:1.3px; }
+.meet-plan-text { fill:#63483d; font:600 12px "DM Sans",sans-serif; }
+.meet-plan-note { fill:#8b7165; font:500 9px "DM Sans",sans-serif; }
+.meet-person { transform-box:fill-box; transform-origin:center bottom; animation:meetBob 3.8s ease-in-out infinite; }
+.meet-person-right { animation-delay:-1.3s; }
+.meet-wave { transform-box:fill-box; transform-origin:75% 100%; animation:meetWave 1.5s ease-in-out 1s infinite; }
+.meet-plan { transform-box:fill-box; transform-origin:center; animation:meetPlanFloat 4.5s ease-in-out infinite; }
+.meet-heart { transform-box:fill-box; transform-origin:center; animation:meetHeartPop 2.8s ease-in-out infinite; }
+.meet-sparkle { transform-box:fill-box; transform-origin:center; animation:meetSparkle 2.4s ease-in-out infinite; }
+@keyframes meetBob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+@keyframes meetWave { 0%,100% { transform:rotate(0); } 18%,52% { transform:rotate(-8deg); } 35%,68% { transform:rotate(7deg); } }
+@keyframes meetPlanFloat { 0%,100% { transform:translateY(0) rotate(0); } 50% { transform:translateY(-3px) rotate(.4deg); } }
+@keyframes meetHeartPop { 0%,100% { transform:scale(.88); opacity:.65; } 50% { transform:scale(1.13); opacity:1; } }
+@keyframes meetSparkle { 0%,100% { opacity:.5; } 50% { opacity:1; } }
 .chaos-section { max-width:none; width:100%; padding-inline:max(6%,calc((100% - 1100px)/2)); background:linear-gradient(120deg,rgba(250,232,239,.68),rgba(242,237,252,.68)); }
 .chaos-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
 .chaos-card { min-height:190px; padding:1.4rem; border:1px solid rgba(255,255,255,.9); border-radius:18px; background:rgba(255,255,255,.66); box-shadow:0 12px 30px rgba(90,69,105,.045); transition:transform .3s,background .3s; }
@@ -131,6 +151,17 @@ h2 { font-size:clamp(2.5rem,5vw,4rem); line-height:1.12; margin-bottom:1rem; }
 .modal-backdrop { position:fixed; inset:0; z-index:10; display:grid; place-items:center; padding:20px; background:rgba(49,37,57,.38); backdrop-filter:blur(9px); }
 .modal-backdrop[hidden] { display:none; }
 .surprise-modal { width:min(480px,100%); position:relative; padding:2.5rem 2rem; border:1px solid white; border-radius:24px; background:#fffafc; box-shadow:0 30px 100px rgba(35,24,43,.25); text-align:center; animation:modalIn .35s cubic-bezier(.2,.8,.2,1) both; }
+.portrait-backdrop { padding:0; background:#050506; }
+.portrait-modal { width:100%; max-width:none; height:100%; min-height:100vh; padding:0; overflow:hidden; border:0; border-radius:0; background:#050506; box-shadow:none; text-align:left; }
+#portrait { position:absolute; inset:0; display:block; width:100%; height:100%; cursor:crosshair; }
+.portrait-title { position:absolute; z-index:1; top:clamp(22px,5vh,48px); left:50%; width:min(90%,560px); color:#eee; text-align:center; transform:translateX(-50%); pointer-events:none; text-shadow:0 2px 14px #000; }
+.portrait-title .eyebrow { color:#e4b7ce; }
+.portrait-title h2 { margin:.45rem 0; font-size:clamp(1.7rem,5vw,2.7rem); letter-spacing:-.03em; }
+.portrait-title > p:last-child { color:#c7c1c7; font-size:.8rem; }
+.portrait-close { z-index:2; top:18px; right:22px; width:42px; height:42px; border:1px solid #ffffff55; border-radius:50%; background:#151318aa; color:white; font-size:1.8rem; line-height:1; }
+.portrait-close:hover { background:#ffffff22; color:white; }
+.portrait-toast { z-index:2; bottom:22px; max-width:min(640px,92vw); width:max-content; text-align:center; }
+.portrait-toast[hidden] { display:none; }
 @keyframes modalIn { from { opacity:0; transform:translateY(20px) scale(.96) } to { opacity:1; transform:none } }
 .modal-close { position:absolute; right:15px; top:12px; border:0; background:none; color:#9b8a9f; font-size:1.7rem; }
 .confetti-burst { color:#d58ead; font-size:1.25rem; letter-spacing:.2em; margin-bottom:1rem; animation:confetti 1.5s ease-in-out infinite alternate; }
@@ -173,6 +204,13 @@ h2 { font-size:clamp(2.5rem,5vw,4rem); line-height:1.12; margin-bottom:1rem; }
   .timeline-item,.timeline-item:nth-child(even) { width:100%; margin-left:0; padding:0 0 22px 44px; }
   .timeline-dot,.timeline-item:nth-child(even) .timeline-dot { left:0; right:auto; top:14px; }
   .timeline-card { padding:1.25rem; }
+  .meet-scene-section { padding:3.5rem 0 4rem; }
+  .meet-scene-card { width:calc(100% + 24px); margin-left:-12px; border-radius:15px; }
+  .meet-bubble-copy { font-size:21px; }
+  .meet-bubble-small { font-size:11px; }
+  .meet-headline { font-size:37px; }
+  .meet-plan-title { font-size:14px; }
+  .meet-plan-text { font-size:13px; }
   .chaos-section { padding-inline:6%; }
   .chaos-grid { gap:9px; }
   .chaos-card { min-height:175px; padding:1rem; }
@@ -191,4 +229,5 @@ h2 { font-size:clamp(2.5rem,5vw,4rem); line-height:1.12; margin-bottom:1rem; }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
   .reveal { opacity:1; transform:none; }
+  .meet-person,.meet-wave,.meet-plan,.meet-heart,.meet-sparkle { animation:none; }
 }

@@ -18,7 +18,7 @@
   const SCRAMBLE = "!<>-_\\/[]{}=+*^?#%@$&01";
   const FONT = "'Courier New', ui-monospace, Menlo, monospace";
   const CHAR_ASPECT = 0.6;             // monospace glyph width ÷ height
-  const CHAR_SIZE = 9.5;               // character height in px: smaller = more detail
+  const CHAR_SIZE = 7.5;               // character height in px: smaller = more detail
   const REVEAL_SECONDS = 3.4;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -86,7 +86,8 @@
     // Portrait fills the frame height and runs off the bottom edge, like a film close-up.
     const imgAspect = image.width / image.height;
     const portraitH = W >= H ? stage.h * (imgAspect > 1 ? 1.0 : 1.1) : Math.min(stage.h * 0.9, (stage.w * 0.96) / imgAspect);
-    rows = clamp(Math.round(portraitH / CHAR_SIZE), 40, 130);   // chunky but detailed characters
+    const maxRows = W < 600 ? 100 : 170;
+    rows = clamp(Math.round(portraitH / CHAR_SIZE), 40, maxRows);
     cols = Math.round((rows * imgAspect) / CHAR_ASPECT);
     cellH = portraitH / rows; cellW = cellH * CHAR_ASPECT;
     offsetX = stage.x + (stage.w - cols * cellW) / 2;
@@ -161,9 +162,19 @@
         const base = lumAt(c, r);
         const detail = base - localMean(c, r);
         const inHand = hand && pointInPoly(c / cols, r / rows, hand);
-        const lum = clamp(base + detail * 1.6, 0, 1);
+        const lum = clamp(base + detail * 2, 0, 1);
+        const gx = lumAt(c + 1, r - 1) + 2 * lumAt(c + 1, r) + lumAt(c + 1, r + 1) -
+          lumAt(c - 1, r - 1) - 2 * lumAt(c - 1, r) - lumAt(c - 1, r + 1);
+        const gy = lumAt(c - 1, r + 1) + 2 * lumAt(c, r + 1) + lumAt(c + 1, r + 1) -
+          lumAt(c - 1, r - 1) - 2 * lumAt(c, r - 1) - lumAt(c + 1, r - 1);
+        const edgeAngle = (Math.atan2(gy, gx) + Math.PI * 1.5) % Math.PI;
+        const edge = Math.hypot(gx, gy) > 0.9
+          ? edgeAngle < Math.PI / 8 || edgeAngle > Math.PI * 7 / 8 ? "-" :
+            edgeAngle < Math.PI * 3 / 8 ? "\\" :
+              edgeAngle < Math.PI * 5 / 8 ? "|" : "/"
+          : "";
 
-        const cell = { c, r, R, G, B, lum };
+        const cell = { c, r, R, G, B, lum, edge };
         // Face oval distance (1 = on the edge). Hair = darker cells outside the face.
         const fd = Math.hypot((c - fcx) / (face.w * cols), (r - fcy) / (face.h * rows));
         const onBody = (settings.body || []).some((poly) => pointInPoly(c / cols, r / rows, poly));
@@ -327,13 +338,13 @@
       // Dark hair still gets light strokes; edge characters get lighter so the outline dissolves.
       const ink = (0.2 + 0.8 * Math.pow(n, 0.85)) * (0.45 + 0.55 * cell.fade);
       cell.ink = ink;
-      cell.ch = cell.wisp || RAMP[clamp(Math.round(ink * (RAMP.length - 1)), 0, RAMP.length - 1)];
+      cell.ch = cell.wisp || cell.edge || RAMP[clamp(Math.round(ink * (RAMP.length - 1)), 0, RAMP.length - 1)];
 
-      // Colour: the photo's own colour, a little more saturated, at the brightness of the tone.
-      const grey = (R + G + B) / 3, sat = 1.35;
+      // Keep the photo's hues while giving dark details enough contrast on the black canvas.
+      const grey = (R + G + B) / 3, sat = 1.2;
       let r = grey + (R - grey) * sat, g = grey + (G - grey) * sat, b = grey + (B - grey) * sat;
       const m = Math.max(r, g, b, 1);
-      const value = theme === "dark" ? 120 + ink * 135 : 110 - ink * 100;
+      const value = theme === "dark" ? 78 + ink * 177 : 145 - ink * 100;
       r = clamp((r / m) * value, 0, 255) | 0; g = clamp((g / m) * value, 0, 255) | 0; b = clamp((b / m) * value, 0, 255) | 0;
       cell.color = `rgb(${r},${g},${b})`;
     }

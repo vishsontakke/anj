@@ -219,6 +219,7 @@ function hideSurprise() {
   window.stopAsciiPortrait?.();
   modal.hidden = true;
   if (previousFocus) previousFocus.focus();
+  window.setTimeout(showNewYearIfDue, 0);
 }
 secretButton?.addEventListener('click', openSurprise);
 closeModal.addEventListener('click', hideSurprise);
@@ -227,3 +228,63 @@ modal.addEventListener('click', (event) => { if (event.target === modal) hideSur
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !modal.hidden) hideSurprise();
 });
+
+// Reveal the New Year greeting at midnight in the visitor's local timezone.
+const newYearModal = $('#newYearModal');
+const newYearTarget = new Date(2027, 0, 1);
+const newYearEnd = new Date(2027, 0, 2);
+const newYearSeenKey = 'anj-new-year-2027-seen';
+const newYearPreview = new URLSearchParams(window.location.search).get('previewNewYear') === '1';
+const closeNewYearButton = $('#closeNewYear');
+let newYearPreviousFocus = null;
+function launchNewYearConfetti() {
+  const symbols = ['✦', '✧', '♡', '•', '✳'];
+  const colors = ['#e4a4bf', '#d4b8ec', '#e8c98b', '#fff'];
+  for (let i = 0; i < 48; i += 1) {
+    const piece = document.createElement('span');
+    piece.className = 'new-year-confetti';
+    piece.setAttribute('aria-hidden', 'true');
+    piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.setProperty('--confetti-color', colors[i % colors.length]);
+    piece.style.setProperty('--confetti-size', `${10 + Math.random() * 15}px`);
+    piece.style.setProperty('--confetti-duration', `${3.5 + Math.random() * 3}s`);
+    piece.style.setProperty('--confetti-drift', `${Math.random() * 160 - 80}px`);
+    piece.style.setProperty('--confetti-spin', `${Math.random() * 540 - 270}deg`);
+    piece.addEventListener('animationend', () => piece.remove(), { once: true });
+    document.body.appendChild(piece);
+  }
+}
+function hideNewYearGreeting() {
+  newYearModal.hidden = true;
+  document.body.classList.remove('new-year-open');
+  if (newYearPreviousFocus?.isConnected) newYearPreviousFocus.focus();
+}
+function showNewYearIfDue() {
+  const now = new Date();
+  if (!newYearPreview && (now < newYearTarget || now >= newYearEnd || localStorage.getItem(newYearSeenKey) === 'true')) return;
+  if (!modal.hidden) {
+    window.setTimeout(showNewYearIfDue, 1000);
+    return;
+  }
+
+  if (!newYearPreview) localStorage.setItem(newYearSeenKey, 'true');
+  newYearPreviousFocus = document.activeElement;
+  newYearModal.hidden = false;
+  document.body.classList.add('new-year-open');
+  closeNewYearButton.focus();
+  launchNewYearConfetti();
+}
+closeNewYearButton.addEventListener('click', hideNewYearGreeting);
+$('#newYearOkay').addEventListener('click', hideNewYearGreeting);
+newYearModal.addEventListener('click', (event) => {
+  if (event.target === newYearModal) hideNewYearGreeting();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !newYearModal.hidden) hideNewYearGreeting();
+});
+if (newYearPreview || new Date() >= newYearTarget) {
+  showNewYearIfDue();
+} else {
+  window.setTimeout(showNewYearIfDue, newYearTarget.getTime() - Date.now());
+}

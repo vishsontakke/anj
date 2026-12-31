@@ -30,6 +30,8 @@ Edit the text directly in `index.html`. The appreciation letter is in `script.js
 
 No build step, package manager or server is required. Open `index.html` in a modern browser. For a local static server, you can also use VS Code Live Server, but it is optional.
 
+To preview the New Year greeting before midnight, append `?previewNewYear=1` to the page URL, for example `http://localhost:8000/?previewNewYear=1`. Previewing it does not mark the scheduled greeting as seen.
+
 ## Deploy to GitHub Pages
 
 1. Sign in to GitHub and create a new repository, for example `our-little-forever`.

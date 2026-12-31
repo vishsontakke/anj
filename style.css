@@ -162,6 +162,35 @@ h2 { font-size:clamp(2.5rem,5vw,4rem); line-height:1.12; margin-bottom:1rem; }
 .portrait-close:hover { background:#ffffff22; color:white; }
 .portrait-toast { z-index:2; bottom:22px; max-width:min(640px,92vw); width:max-content; text-align:center; }
 .portrait-toast[hidden] { display:none; }
+.new-year-backdrop { position:fixed; inset:0; z-index:20; display:grid; place-items:center; overflow:hidden; padding:20px; background:radial-gradient(ellipse at 50% 20%,rgba(75,46,83,.46),rgba(24,20,35,.88)); backdrop-filter:blur(12px); }
+.new-year-backdrop[hidden] { display:none; }
+.new-year-card { position:relative; isolation:isolate; width:min(510px,100%); overflow:hidden; padding:clamp(30px,7vw,54px) clamp(23px,6vw,48px) 36px; border:1px solid #fff; border-radius:30px; background:radial-gradient(ellipse at 50% 0,#fff 0,#fff9fc 58%,#f8f0ff 100%); box-shadow:0 35px 110px #140d2359, inset 0 1px #fff; text-align:center; animation:newYearIn .8s cubic-bezier(.2,.8,.2,1) both; }
+.new-year-card:before,.new-year-card:after { position:absolute; z-index:-1; content:""; width:210px; height:210px; border-radius:50%; background:#f6dce955; filter:blur(12px); pointer-events:none; }
+.new-year-card:before { top:-125px; left:-105px; }
+.new-year-card:after { right:-115px; bottom:-145px; background:#e1d8ff66; }
+.new-year-close { position:absolute; top:14px; right:15px; z-index:2; display:grid; width:38px; height:38px; place-items:center; border:1px solid #eadde8; border-radius:50%; background:#ffffffc9; color:#8a7488; font-size:1.55rem; line-height:1; transition:transform .2s,background .2s; }
+.new-year-close:hover { transform:rotate(90deg); background:#fff; }
+.new-year-sparkles { position:absolute; inset:0; z-index:-1; color:#c693b1; pointer-events:none; }
+.new-year-sparkles span { position:absolute; animation:newYearTwinkle 2.5s ease-in-out infinite alternate; }
+.new-year-sparkles span:nth-child(1) { top:16%; left:11%; font-size:1.3rem; }
+.new-year-sparkles span:nth-child(2) { top:31%; right:9%; animation-delay:-.8s; }
+.new-year-sparkles span:nth-child(3) { top:53%; left:5%; font-size:.9rem; animation-delay:-1.4s; }
+.new-year-sparkles span:nth-child(4) { right:8%; bottom:23%; font-size:1.35rem; animation-delay:-.5s; }
+.new-year-sparkles span:nth-child(5) { left:19%; bottom:10%; animation-delay:-1.8s; }
+.new-year-card > .eyebrow { margin-bottom:5px; color:#a17c9c; }
+.new-year-number { margin:0; color:#d9b477; font:600 clamp(3.4rem,13vw,5.2rem)/1 var(--serif); letter-spacing:.07em; text-shadow:0 8px 25px #ddc28b55; }
+.new-year-card h2 { margin:10px 0 16px; color:#503b52; font-size:clamp(2.5rem,9vw,3.5rem); line-height:1.06; letter-spacing:-.055em; }
+.new-year-card h2 em { color:#cd78a0; }
+.new-year-message { max-width:370px; margin:0 auto 18px; color:#776b7c; font:1rem/1.8 var(--serif); }
+.new-year-wish { display:flex; align-items:center; justify-content:center; gap:8px; max-width:380px; margin:0 auto; padding:13px 16px; border:1px solid #f1e5ef; border-radius:15px; background:#fff9fc; color:#9d6f8b; font-size:.77rem; line-height:1.6; }
+.new-year-signoff { margin:20px 0 18px; color:#96879a; font-size:.72rem; }
+.new-year-signoff strong { display:block; margin-top:4px; color:#b36f91; font:600 1.15rem var(--script); }
+.new-year-button { position:relative; z-index:1; }
+.new-year-confetti { position:fixed; top:-10vh; z-index:21; color:var(--confetti-color); font-size:var(--confetti-size); line-height:1; pointer-events:none; animation:newYearFall var(--confetti-duration) cubic-bezier(.15,.55,.45,1) forwards; }
+@keyframes newYearIn { from { opacity:0; transform:translateY(22px) scale(.9); } to { opacity:1; transform:none; } }
+@keyframes newYearTwinkle { from { opacity:.35; transform:scale(.8) rotate(-12deg); } to { opacity:1; transform:scale(1.15) rotate(12deg); } }
+@keyframes newYearFall { to { transform:translate3d(var(--confetti-drift),115vh,0) rotate(var(--confetti-spin)); opacity:0; } }
+body.new-year-open { overflow:hidden; }
 @keyframes modalIn { from { opacity:0; transform:translateY(20px) scale(.96) } to { opacity:1; transform:none } }
 .modal-close { position:absolute; right:15px; top:12px; border:0; background:none; color:#9b8a9f; font-size:1.7rem; }
 .confetti-burst { color:#d58ead; font-size:1.25rem; letter-spacing:.2em; margin-bottom:1rem; animation:confetti 1.5s ease-in-out infinite alternate; }
@@ -225,9 +254,13 @@ h2 { font-size:clamp(2.5rem,5vw,4rem); line-height:1.12; margin-bottom:1rem; }
   .benefits { grid-template-columns:1fr; }
   .benefits span:last-child { grid-column:auto; }
   .site-footer { line-height:1.7; }
+  .new-year-backdrop { padding:14px; }
+  .new-year-card { border-radius:24px; }
+  .new-year-wish { font-size:.72rem; }
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
   .reveal { opacity:1; transform:none; }
   .meet-person,.meet-wave,.meet-plan,.meet-heart,.meet-sparkle { animation:none; }
+  .new-year-confetti { display:none; }
 }
